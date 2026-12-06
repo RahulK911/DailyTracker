@@ -1,0 +1,109 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Tracker</title>
+
+    <title>Daily Tracker</title>
+
+    <meta name="theme-color" content="#5267e8">
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header>
+            <h1>Daily Tracker</h1>
+            <p id="today-date"></p>
+        </header>
+
+        <!-- FOOD TRACKER -->
+
+        <section class="food-section">
+
+            <div class="tracker-card">
+
+                <h2>🥚 Eggs</h2>
+
+                <p id="egg-count">0</p>
+
+                <div class="food-buttons">
+                    <button id="remove-egg">−</button>
+                    <button id="add-egg">+</button>
+                </div>
+
+            </div>
+
+            <div class="tracker-card">
+
+                <h2>🍌 Bananas</h2>
+
+                <p id="banana-count">0</p>
+
+                <div class="food-buttons">
+                    <button id="remove-banana">−</button>
+                    <button id="add-banana">+</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SLEEP TRACKER -->
+
+        <section class="sleep-section">
+
+            <h2>🌙 Sleep Tracker</h2>
+
+            <p id="sleep-status">
+                Ready to track your sleep.
+            </p>
+
+            <button id="sleep-button">
+                I'm going to sleep
+            </button>
+
+            <!-- LATEST SLEEP DETAILS -->
+
+            <div id="latest-sleep-details"></div>
+
+        </section>
+
+
+        <!-- SLEEP STATISTICS -->
+
+        <section class="statistics-section">
+
+            <h2>📊 Sleep Statistics</h2>
+
+            <div id="sleep-result"></div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(() => console.log("Offline support registered"))
+                    .catch(error => console.error("Service worker error:", error));
+            });
+        }
+    </script>
+
+</body>
+</html>

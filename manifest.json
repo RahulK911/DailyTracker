@@ -1,0 +1,12 @@
+
+{
+  "name": "Daily Tracker",
+  "short_name": "Daily Tracker",
+  "description": "Track your daily food intake and sleep.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#5267e8",
+  "orientation": "portrait"
+}
