@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-tracker-v2";
+const CACHE_NAME = "daily-tracker-v13";
 
 
 const FILES_TO_CACHE = [
@@ -41,6 +41,7 @@ self.addEventListener("activate", event => {
 // Load cached files when offline
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
+    if (new URL(event.request.url).origin !== self.location.origin) return;
 
     event.respondWith(
         fetch(event.request)

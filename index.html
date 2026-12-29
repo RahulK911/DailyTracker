@@ -1,109 +1,103 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Daily Tracker</title>
-
-    <title>Daily Tracker</title>
-
-    <meta name="theme-color" content="#5267e8">
-
-    <link rel="manifest" href="manifest.json">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Track daily checklist items and sleep.">
+  <title>Daily Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main class="app">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <div>
+        <p class="eyebrow">YOUR DAILY RHYTHM</p>
+        <h1>Daily Tracker</h1>
+        <p id="today-date" class="date-label"></p>
+      </div>
+    </header>
 
-    <div class="app">
+    <section class="section-block checklist-section" aria-labelledby="checklist-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR DAY, YOUR WAY</p><h2 id="checklist-heading">Daily checklist</h2><p id="selected-date-label" class="date-label"></p></div>
+        <span class="section-icon checklist-icon" aria-hidden="true">✓</span>
+      </div>
+      <details class="task-add-details">
+        <summary><span aria-hidden="true">＋</span> Add a task</summary>
+        <form id="task-add-form" class="task-add-form">
+          <label class="visually-hidden" for="new-task-name">New checklist item</label>
+          <input id="new-task-name" class="form-control" type="text" maxlength="48" placeholder="Add a task, e.g. gym or study" autocomplete="off" required>
+          <label class="visually-hidden" for="new-task-emoji">Task emoji</label>
+          <input id="new-task-emoji" class="form-control emoji-input" type="text" maxlength="8" value="✨" aria-label="Emoji for this task">
+          <label class="visually-hidden" for="new-task-frequency">Completion target</label>
+          <input id="new-task-frequency" class="form-control task-frequency-input" type="number" min="1" max="10" step="1" value="1" aria-label="Completion target">
+          <label class="visually-hidden" for="new-task-period">Completion period</label>
+          <select id="new-task-period" class="form-control task-period-select" aria-label="Completion period">
+            <option value="day">per day</option><option value="week">per week</option><option value="month">per month</option>
+          </select>
+          <button class="save-button" type="submit">Add task</button>
+        </form>
+        <p id="task-form-error" class="form-error" role="alert"></p>
+      </details>
+      <div id="task-list" class="task-list"></div>
+    </section>
 
-        <header>
-            <h1>Daily Tracker</h1>
-            <p id="today-date"></p>
-        </header>
+    <section class="sleep-section" aria-labelledby="sleep-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">REST & RECOVER</p><h2 id="sleep-heading">Sleep tracker</h2></div>
+        <span class="section-icon moon-icon" aria-hidden="true">☾</span>
+      </div>
+      <p class="section-note">Each saved sleep session subtracts 10 minutes.</p>
+      <p id="sleep-status" class="sleep-status" aria-live="polite">Ready to track your sleep.</p>
+      <button id="sleep-button" type="button">I'm going to sleep</button>
+      <div id="latest-sleep-details"></div>
+    </section>
 
-        <!-- FOOD TRACKER -->
+    <section class="statistics-section" aria-labelledby="statistics-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR MONTH, AT A GLANCE</p><h2 id="statistics-heading">Activity calendar</h2></div>
+        <span class="section-icon chart-icon" aria-hidden="true">↗</span>
+      </div>
+      <p class="section-note">Tap a day to see what happened and make changes. Use the arrows to browse earlier months.</p>
+      <div id="sleep-result"></div>
+    </section>
 
-        <section class="food-section">
-
-            <div class="tracker-card">
-
-                <h2>🥚 Eggs</h2>
-
-                <p id="egg-count">0</p>
-
-                <div class="food-buttons">
-                    <button id="remove-egg">−</button>
-                    <button id="add-egg">+</button>
-                </div>
-
-            </div>
-
-            <div class="tracker-card">
-
-                <h2>🍌 Bananas</h2>
-
-                <p id="banana-count">0</p>
-
-                <div class="food-buttons">
-                    <button id="remove-banana">−</button>
-                    <button id="add-banana">+</button>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SLEEP TRACKER -->
-
-        <section class="sleep-section">
-
-            <h2>🌙 Sleep Tracker</h2>
-
-            <p id="sleep-status">
-                Ready to track your sleep.
-            </p>
-
-            <button id="sleep-button">
-                I'm going to sleep
-            </button>
-
-            <!-- LATEST SLEEP DETAILS -->
-
-            <div id="latest-sleep-details"></div>
-
-        </section>
-
-
-        <!-- SLEEP STATISTICS -->
-
-        <section class="statistics-section">
-
-            <h2>📊 Sleep Statistics</h2>
-
-            <div id="sleep-result"></div>
-
-        </section>
-
-    </div>
-
-    <script src="script.js"></script>
-
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./service-worker.js")
-                    .then(() => console.log("Offline support registered"))
-                    .catch(error => console.error("Service worker error:", error));
-            });
-        }
-    </script>
-
+    <section class="task-statistics-section" aria-labelledby="task-statistics-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">WEEK BY WEEK</p><h2 id="task-statistics-heading">Weekly & monthly activity</h2></div>
+        <span class="section-icon task-chart-icon" aria-hidden="true">✦</span>
+      </div>
+      <div id="task-statistics-result"></div>
+    </section>
+    <details id="backup-details" class="backup-details">
+      <summary class="backup-summary"><span><strong>Data safety</strong><small>Automatic recovery is on</small></span><span class="backup-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="backup-content">
+        <p class="section-note">A rolling recovery copy is saved in this browser. Download a JSON copy only to move data to another device.</p>
+        <div class="backup-actions">
+          <label class="visually-hidden" for="recovery-select">Choose a previous autosave</label>
+          <select id="recovery-select" class="form-control recovery-select"><option value="">No previous autosaves yet</option></select>
+          <button id="backup-restore-local" class="cancel-button" type="button" disabled>Restore selected autosave</button>
+          <button id="backup-export" class="save-button" type="button">Download portable backup</button>
+          <button id="backup-import" class="text-button" type="button">Restore from file</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+    <footer>One day at a time.</footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then(registration => registration.update())
+          .catch(error => console.error('Service worker error:', error));
+      });
+    }
+  </script>
 </body>
 </html>
